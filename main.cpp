@@ -127,7 +127,11 @@ istream &operator>>(istream &in, BigInt &a) {
 }
 
 int main() {
-  BigInt a, b;
-  cin >> a >> b;
-  cout << a * b << endl;
+  int a;
+  BigInt s(1);
+  cin >> a;
+  for (int i = 1; i <= a; ++i) {
+    s *= i;
+  }
+  cout << s << endl;
 }
