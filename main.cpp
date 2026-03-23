@@ -13,17 +13,49 @@ vector<char> to_intarray(string &s) {
   return v;
 }
 
-vector<char> intarray_plus(const vector<char> &a, const vector<char> &b) {
-  vector<char> r(max(a.size(), b.size()) + 1);
-  auto carry = 0;
+void print_intarray(const vector<char> &intarr) {
+  auto filter_zero = true;
+  for (auto i = intarr.rbegin(); i != intarr.rend(); ++i) {
+    if (filter_zero && *i == 0) {
+      continue;
+    }
+    cout << (int)*i;
+    filter_zero = false;
+  }
+  if (filter_zero) {
+    cout << "0";
+  }
+}
+
+vector<char> get_op(const vector<char> &intarr) {
+  vector<char> r(intarr);
+  auto borrow = 0;
   for (auto i = 0; i < r.size(); ++i) {
-    auto t = (i < a.size() ? a[i] : 0) + (i < b.size() ? b[i] : 0) + carry;
-    if (t > 9) {
-      r[i] = t - 10;
-      carry = 1;
+    r[i] -= borrow;
+    if (r[i] <= 0) {
+      r[i] += 10;
+      borrow = 1;
+    } else {
+      borrow = 0;
+    }
+  }
+  if (borrow > 0) {
+    r[r.size() - 1] = 0;
+  }
+  return r;
+}
+
+vector<char> intarray_minus(const vector<char> &a, const vector<char> &b) {
+  vector<char> r(max(a.size(), b.size()) + 1);
+  auto borrow = 0;
+  for (auto i = 0; i < r.size(); ++i) {
+    auto t = (i < a.size() ? a[i] : 0) - (i < b.size() ? b[i] : 0) - borrow;
+    if (t < 0) {
+      r[i] = t + 10;
+      borrow = 1;
     } else {
       r[i] = t;
-      carry = 0;
+      borrow = 0;
     }
   }
   return r;
@@ -32,14 +64,7 @@ vector<char> intarray_plus(const vector<char> &a, const vector<char> &b) {
 int main() {
   string a, b;
   cin >> a >> b;
-  auto result = intarray_plus(to_intarray(a), to_intarray(b));
-  auto filter_zero = true;
-  for (auto i = result.rbegin(); i != result.rend(); ++i) {
-    if (filter_zero && *i == 0) {
-      continue;
-    }
-    cout << (int)*i;
-    filter_zero = false;
-  }
+  auto result = intarray_minus(to_intarray(a), get_op(to_intarray(b)));
+  print_intarray(result);
   cout << endl;
 }
