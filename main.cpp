@@ -6,12 +6,29 @@
 
 using namespace std;
 
+char to_hex(unsigned char c) {
+  if (c < 10) {
+    return c + '0';
+  }
+  return c - 10 + 'A';
+}
+
 int main() {
   string n;
   cin >> n;
-  if (n.length() < 11) {
-    cout << "Too short" << endl;
-    return 1;
+  unsigned char buf = 0;
+  string s;
+  for (auto i = n.rbegin(); i != n.rend(); ++i) {
+    buf |= (*i - '0') << (i - n.rbegin()) % 4;
+    if ((i - n.rbegin() + 1) % 4 == 0) {
+      // flush
+      string digit = {to_hex(buf)};
+      s.insert(0, digit);
+      buf = 0;
+    }
   }
-  cout << '6' << n.substr(n.length() - 5) << endl;
+  if (n.length() % 4 != 0) {
+    s.insert(0, {to_hex(buf)});
+  }
+  cout << s << endl;
 }
