@@ -7,11 +7,11 @@
 using namespace std;
 
 int main() {
-  int k;
-  string s, t;
-  cin >> k >> s;
-  for (int i = 0; i < s.length(); ++i) {
-    t.push_back(s[(i + k) % s.length()]);
+  string n;
+  cin >> n;
+  if (n.length() < 11) {
+    cout << "Too short" << endl;
+    return 1;
   }
-  cout << t << endl;
+  cout << '6' << n.substr(n.length() - 5) << endl;
 }
