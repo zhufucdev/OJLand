@@ -6,12 +6,19 @@
 
 using namespace std;
 
-int main() {
-  int k;
-  string s, t;
-  cin >> k >> s;
-  for (int i = 0; i < s.length(); ++i) {
-    t.push_back(s[(i + k) % s.length()]);
+int n_solutions(int n) {
+  switch (n) {
+  case 0:
+  case 1:
+  case 2:
+    return n;
+  default:
+    return n_solutions(n - 1) + n_solutions(n - 2);
   }
-  cout << t << endl;
+}
+
+int main() {
+  int n;
+  cin >> n;
+  cout << n_solutions(n) << endl;
 }
