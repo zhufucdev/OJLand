@@ -6,18 +6,11 @@
 
 using namespace std;
 
-vector<char> to_intarray(string &s) {
-  vector<char> v;
-  transform(s.rbegin(), s.rend(), back_inserter(v),
-            [](auto c) { return c - '0'; });
-  return v;
-}
-
-vector<char> intarray_plus(const vector<char> &a, const vector<char> &b) {
-  vector<char> r(max(a.size(), b.size()) + 1);
+void intarray_plus(vector<char> &a, const vector<char> &b) {
+  vector<char> r(500);
   auto carry = 0;
   for (auto i = 0; i < r.size(); ++i) {
-    auto t = (i < a.size() ? a[i] : 0) + (i < b.size() ? b[i] : 0) + carry;
+    auto t = a[i] + b[i] + carry;
     if (t > 9) {
       r[i] = t - 10;
       carry = 1;
@@ -26,20 +19,25 @@ vector<char> intarray_plus(const vector<char> &a, const vector<char> &b) {
       carry = 0;
     }
   }
-  return r;
+  for (auto i = 0; i < r.size(); ++i) {
+    a[i] = r[i];
+  }
 }
 
+void times_two(vector<char> &a) { return intarray_plus(a, a); }
+
 int main() {
-  string a, b;
-  cin >> a >> b;
-  auto result = intarray_plus(to_intarray(a), to_intarray(b));
-  auto filter_zero = true;
-  for (auto i = result.rbegin(); i != result.rend(); ++i) {
-    if (filter_zero && *i == 0) {
-      continue;
-    }
-    cout << (int)*i;
-    filter_zero = false;
+  int n;
+  cin >> n;
+  auto current = vector<char>(500, 0);
+  current[0] = 1;
+  auto sum = vector<char>(500, 0);
+  for (int i = 0; i < n; i++) {
+    intarray_plus(sum, current);
+    times_two(current);
+  }
+  for (auto c = sum.rbegin(); c != sum.rend(); ++c) {
+    cout << (char)('0' + *c);
   }
   cout << endl;
 }
