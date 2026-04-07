@@ -1,4 +1,7 @@
 #include <algorithm>
+#include <chrono>
+#include <ctime>
+#include <iomanip>
 #include <iostream>
 #include <iterator>
 #include <string>
@@ -6,12 +9,14 @@
 
 using namespace std;
 
+using Clock = chrono::system_clock;
+using TimePoint = chrono::time_point<Clock>;
+
 int main() {
-  string n;
-  cin >> n;
-  if (n.length() < 11) {
-    cout << "Too short" << endl;
-    return 1;
-  }
-  cout << '6' << n.substr(n.length() - 5) << endl;
+  int days;
+  cin >> days;
+  auto this_century = TimePoint(chrono::seconds(946688400));
+  auto elapsed_duration = chrono::hours(24 * days);
+  auto ans = chrono::system_clock::to_time_t(this_century + elapsed_duration);
+  cout << put_time(localtime(&ans), "%Y-%m-%d %A") << endl;
 }
