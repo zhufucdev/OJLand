@@ -6,29 +6,23 @@
 
 using namespace std;
 
-char to_hex(unsigned char c) {
-  if (c < 10) {
-    return c + '0';
+string to_radix(int n, int radix) {
+  string s;
+  while (n) {
+    s.push_back(to_string(n % radix)[0]);
+    n /= radix;
   }
-  return c - 10 + 'A';
+  reverse(s.begin(), s.end());
+  return s;
 }
 
 int main() {
-  string n;
+  int n ;
   cin >> n;
-  unsigned char buf = 0;
-  string s;
-  for (auto i = n.rbegin(); i != n.rend(); ++i) {
-    buf |= (*i - '0') << (i - n.rbegin()) % 4;
-    if ((i - n.rbegin() + 1) % 4 == 0) {
-      // flush
-      string digit = {to_hex(buf)};
-      s.insert(0, digit);
-      buf = 0;
-    }
+  for (int i = 0; i < n; i++) {
+    int num;
+    cin >> num;
+    cout << to_radix(num, 6) << endl;
   }
-  if (n.length() % 4 != 0) {
-    s.insert(0, {to_hex(buf)});
-  }
-  cout << s << endl;
+  return 0;
 }
