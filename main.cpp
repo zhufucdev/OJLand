@@ -7,11 +7,14 @@
 using namespace std;
 
 int main() {
-  int k;
-  string s, t;
-  cin >> k >> s;
-  for (int i = 0; i < s.length(); ++i) {
-    t.push_back(s[(i + k) % s.length()]);
+  string s, ss;
+  auto max_cp = s.begin();
+  cin >> s >> ss;
+  for (auto i = s.begin() + 1; i < s.end(); ++i) {
+    if (*i > *max_cp) {
+      max_cp = i;
+    }
   }
-  cout << t << endl;
+  s.insert(max_cp - s.begin() + 1, ss);
+  cout << s << endl;
 }
