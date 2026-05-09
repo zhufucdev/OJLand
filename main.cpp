@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <cmath>
 #include <iostream>
 #include <iterator>
 #include <string>
@@ -16,26 +17,16 @@ template <typename T> bool is_prime(T n) {
   return true;
 }
 
-template <typename T> T reversed(T n) {
-  T r = 0;
-  while (n > 0) {
-    r *= 10;
-    r += n % 10;
-    n /= 10;
-  }
-  return r;
-}
-
 int main() {
   int n;
   cin >> n;
-  for (auto i = 0; i < n; i++) {
-    int k;
-    cin >> k;
-    if (is_prime(k) && is_prime(reversed(k))) {
-      cout << 1 << endl;
-    } else {
-      cout << 0 << endl;
+  auto sqrt_n = sqrt(n);
+  for (int i = 2; i <= sqrt_n; ++i) {
+    int decompound = n / i;
+    if (decompound * i == n && is_prime(i) && is_prime(decompound)) {
+      cout << "Yes" << endl;
+      return 0;
     }
   }
+  cout << "No" << endl;
 }
