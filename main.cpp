@@ -1,43 +1,39 @@
 #include <algorithm>
 #include <iostream>
 #include <iterator>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
 using namespace std;
 
-void intarray_plus(vector<char> &a, const vector<char> &b) {
-  vector<char> r(500);
-  auto carry = 0;
-  for (auto i = 0; i < r.size(); ++i) {
-    auto t = a[i] + b[i] + carry;
-    if (t > 9) {
-      r[i] = t - 10;
-      carry = 1;
-    } else {
-      r[i] = t;
-      carry = 0;
-    }
-  }
-  for (auto i = 0; i < r.size(); ++i) {
-    a[i] = r[i];
-  }
-}
-
-void times_two(vector<char> &a) { return intarray_plus(a, a); }
-
 int main() {
   int n;
   cin >> n;
-  auto current = vector<char>(500, 0);
-  current[0] = 1;
-  auto sum = vector<char>(500, 0);
-  for (int i = 0; i < n; i++) {
-    intarray_plus(sum, current);
-    times_two(current);
+  vector<string> names;
+  for (int i = 0; i < n; ++i) {
+    string name;
+    cin >> name;
+    names.emplace_back(name);
   }
-  for (auto c = sum.rbegin(); c != sum.rend(); ++c) {
-    cout << (char)('0' + *c);
+  int w, s;
+  [&] {
+    string line;
+    cin >> line;
+    auto sep = find(line.begin(), line.end(), ',');
+    if (sep == line.end()) {
+      throw std::runtime_error("invalid input");
+    }
+    w = stoi(string(line.begin(), sep));
+    s = stoi(string(sep + 1, line.end()));
+  }();
+
+  w--;
+  while (!names.empty()) {
+    w += s - 1;
+    w %= names.size();
+    cout << names[w] << endl;
+    names.erase(names.begin() + w);
   }
-  cout << endl;
+  return 0;
 }
