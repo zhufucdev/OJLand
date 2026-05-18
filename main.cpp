@@ -9,22 +9,17 @@
 using namespace std;
 
 int main() {
-  struct less_or_shorter {
-    bool operator()(const string &a, const string &b) const {
-      return a + b < b + a;
-    }
-  };
-  priority_queue<string, std::vector<string>, less_or_shorter> pq;
-  int n;
-  cin >> n;
-  for (int i = 0; i < n; ++i) {
-    string s;
-    cin >> s;
-    pq.push(s);
+  long n, t;
+  cin >> n >> t;
+  priority_queue<long, vector<long>, std::greater<long>> tiger_hps;
+  for (auto i = 0; i < n; ++i) {
+    long hp;
+    cin >> hp;
+    tiger_hps.emplace(hp);
   }
-  while (!pq.empty()) {
-    cout << pq.top();
-    pq.pop();
+  while (!tiger_hps.empty() && t >= tiger_hps.top()) {
+    t -= tiger_hps.top();
+    tiger_hps.pop();
   }
-  cout << endl;
+  cout << n - tiger_hps.size() << endl;
 }
