@@ -7,24 +7,57 @@
 #include <vector>
 
 using namespace std;
+template <typename T> struct range {
+  T start, end;
+
+  bool operator==(const range &b) { return start == b.start && end == b.end; }
+  bool operator!=(const range &b) { return !(*this == b); }
+};
+
+template <typename T, typename comp> struct range_start {
+  comp inner;
+  bool operator()(const range<T> &a, const range<T> &b) const {
+    return inner(a.start, b.start);
+  }
+};
 
 int main() {
-  struct less_or_shorter {
-    bool operator()(const string &a, const string &b) const {
-      return a + b < b + a;
-    }
-  };
-  priority_queue<string, std::vector<string>, less_or_shorter> pq;
+  priority_queue<range<int>, vector<range<int>>, range_start<int, greater<>>>
+      pq;
   int n;
   cin >> n;
   for (int i = 0; i < n; ++i) {
-    string s;
-    cin >> s;
-    pq.push(s);
+    range<int> r;
+    cin >> r.start >> r.end;
+    pq.push(r);
   }
+  vector<range<int>> result;
+  auto merging = pq.top();
+  pq.pop();
   while (!pq.empty()) {
-    cout << pq.top();
+    auto top = pq.top();
     pq.pop();
+    if (top.start != merging.start) {
+      if (top.end <= merging.end) {
+        continue;
+      }
+      if (merging.end <= top.start) {
+        result.emplace_back(merging);
+        merging = top;
+      } else {
+        merging.end = top.end;
+      }
+    } else {
+      if (top.end <= merging.end) {
+        continue;
+      }
+      merging.end = top.end;
+    }
   }
-  cout << endl;
+  if (result.empty() || *result.end() != merging) {
+    result.emplace_back(merging);
+  }
+  for (auto &r : result) {
+    cout << r.start << " " << r.end << endl;
+  }
 }
