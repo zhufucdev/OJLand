@@ -2,6 +2,7 @@
 #include <functional>
 #include <iostream>
 #include <iterator>
+#include <limits>
 #include <queue>
 #include <string>
 #include <vector>
@@ -9,17 +10,20 @@
 using namespace std;
 
 int main() {
-  long n, t;
-  cin >> n >> t;
-  priority_queue<long, vector<long>, std::greater<long>> tiger_hps;
+  int l, n;
+  cin >> l >> n;
+  float midpoint = l / 2.0f;
+  int nearest = std::numeric_limits<int>::max(), farthest = 0;
   for (auto i = 0; i < n; ++i) {
-    long hp;
-    cin >> hp;
-    tiger_hps.emplace(hp);
+    int x;
+    cin >> x;
+    int dis = x > midpoint ? l - x : x;
+    if (dis < nearest) {
+      nearest = dis;
+    }
+    if (dis > farthest) {
+      farthest = dis;
+    }
   }
-  while (!tiger_hps.empty() && t >= tiger_hps.top()) {
-    t -= tiger_hps.top();
-    tiger_hps.pop();
-  }
-  cout << n - tiger_hps.size() << endl;
+  cout << farthest << ' ' << l - nearest << endl;
 }
