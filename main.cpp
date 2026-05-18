@@ -1,4 +1,6 @@
 #include <algorithm>
+#include <cmath>
+#include <cstddef>
 #include <iostream>
 #include <iterator>
 #include <string>
@@ -6,38 +8,24 @@
 
 using namespace std;
 
-void intarray_plus(vector<char> &a, const vector<char> &b) {
-  vector<char> r(500);
-  auto carry = 0;
-  for (auto i = 0; i < r.size(); ++i) {
-    auto t = a[i] + b[i] + carry;
-    if (t > 9) {
-      r[i] = t - 10;
-      carry = 1;
-    } else {
-      r[i] = t;
-      carry = 0;
-    }
+template <typename T> T count_combinations(T plats, T apples, T maxium_apples) {
+  if (plats <= 0 || apples < 0) {
+    return 0;
   }
-  for (auto i = 0; i < r.size(); ++i) {
-    a[i] = r[i];
+  if (apples == 0 || plats == 1) {
+    return 1;
   }
+  auto avg = apples * 1.0 / plats;
+  auto minium = static_cast<T>(ceil(avg));
+  size_t combs = 0;
+  for (auto i = minium; i <= maxium_apples; ++i) {
+    combs += count_combinations(plats - 1, apples - i, min(i, apples - i));
+  }
+  return combs;
 }
 
-void times_two(vector<char> &a) { return intarray_plus(a, a); }
-
 int main() {
-  int n;
-  cin >> n;
-  auto current = vector<char>(500, 0);
-  current[0] = 1;
-  auto sum = vector<char>(500, 0);
-  for (int i = 0; i < n; i++) {
-    intarray_plus(sum, current);
-    times_two(current);
-  }
-  for (auto c = sum.rbegin(); c != sum.rend(); ++c) {
-    cout << (char)('0' + *c);
-  }
-  cout << endl;
+  int m, n;
+  cin >> m >> n;
+  cout << count_combinations(n, m, m) << endl;
 }
