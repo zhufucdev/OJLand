@@ -8,24 +8,15 @@
 
 using namespace std;
 
-template <typename T> T count_combinations(T plats, T apples, T maxium_apples) {
-  if (plats <= 0 || apples < 0) {
-    return 0;
+template <typename T> T count_combinations(T lilypads) {
+  if (lilypads <= 2) {
+    return lilypads;
   }
-  if (apples == 0 || plats == 1) {
-    return 1;
-  }
-  auto avg = apples * 1.0 / plats;
-  auto minium = static_cast<T>(ceil(avg));
-  size_t combs = 0;
-  for (auto i = minium; i <= maxium_apples; ++i) {
-    combs += count_combinations(plats - 1, apples - i, min(i, apples - i));
-  }
-  return combs;
+  return count_combinations(lilypads - 1) + count_combinations(lilypads - 2);
 }
 
 int main() {
-  int m, n;
-  cin >> m >> n;
-  cout << count_combinations(n, m, m) << endl;
+  int n;
+  cin >> n;
+  cout << count_combinations(n) << endl;
 }
